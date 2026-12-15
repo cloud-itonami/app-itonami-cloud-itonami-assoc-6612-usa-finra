@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-6612-usa-finra
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.finraindustrysrorulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-6612-usa-finra")
+  (:iri-base "https://itonami.cloud/ns/finra-industry-sro-rule-catalog#")
+
+  (class :finra-industry-sro-rule-catalog/SroRuleCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:finra-industry-sro-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :finra-industry-sro-rule-catalog/entityId)
+    (:required [:finra-industry-sro-rule-catalog/entityId :finra-industry-sro-rule-catalog/ruleNumber :finra-industry-sro-rule-catalog/chapter :finra-industry-sro-rule-catalog/ruleTitle :finra-industry-sro-rule-catalog/effectiveDate :finra-industry-sro-rule-catalog/isCurrent])
+    (:invariant "Every SroRuleCatalogEntry must be traceable to a FINRA-published source document; no rule may exist without a verified authority provenance.")
+    (:meaning "governor"))
+
+  (class :finra-industry-sro-rule-catalog/EnforcementActionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:finra-industry-sro-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :finra-industry-sro-rule-catalog/entityId)
+    (:required [:finra-industry-sro-rule-catalog/entityId :finra-industry-sro-rule-catalog/actionNumber :finra-industry-sro-rule-catalog/respondentName :finra-industry-sro-rule-catalog/sanctionAmount :finra-industry-sro-rule-catalog/violationCount :finra-industry-sro-rule-catalog/actionDate])
+    (:invariant "EnforcementActionRecord entries are append-only; once recorded, sanctions and violation counts are immutable and may only be superseded by a")
+    (:meaning "audit-ledger"))
+
+  (class :finra-industry-sro-rule-catalog/MemberFirmProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:finra-industry-sro-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :finra-industry-sro-rule-catalog/entityId)
+    (:required [:finra-industry-sro-rule-catalog/entityId :finra-industry-sro-rule-catalog/crdNumber :finra-industry-sro-rule-catalog/firmName :finra-industry-sro-rule-catalog/registrationDate :finra-industry-sro-rule-catalog/isGoodStanding :finra-industry-sro-rule-catalog/openEnforcementCount])
+    (:invariant "A MemberFirmProfile with isGoodStanding=false must have at least one linked EnforcementActionRecord; good-standing cannot be asserted withou")
+    (:meaning "invariant-enforcer"))
+
+  (class :finra-industry-sro-rule-catalog/RuleChangeNotice
+    (:extends [:kotoba/Resource])
+    (:implements [:finra-industry-sro-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :finra-industry-sro-rule-catalog/entityId)
+    (:required [:finra-industry-sro-rule-catalog/entityId :finra-industry-sro-rule-catalog/noticeNumber :finra-industry-sro-rule-catalog/affectedRuleNumber :finra-industry-sro-rule-catalog/changeType :finra-industry-sro-rule-catalog/commentPeriodEnd :finra-industry-sro-rule-catalog/isApproved])
+    (:invariant "A FederationCrossRef with isicCode='6612' must reference at least one peer repository in the cloud-itonami compliance-fact federation; orpha")
+    (:meaning "cross-domain-linker"))
+
+  (class :finra-industry-sro-rule-catalog/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:finra-industry-sro-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :finra-industry-sro-rule-catalog/entityId)
+    (:required [:finra-industry-sro-rule-catalog/entityId :finra-industry-sro-rule-catalog/obligationCode :finra-industry-sro-rule-catalog/description :finra-industry-sro-rule-catalog/frequency :finra-industry-sro-rule-catalog/lastVerifiedDate :finra-industry-sro-rule-catalog/isCompliant])
+    (:invariant "ComplianceObligation.isCompliant transitions only from true to false on verification failure, and from false to true on successful re-verifi")
+    (:meaning "state-machine"))
+
+  (class :finra-industry-sro-rule-catalog/FederationCrossRef
+    (:extends [:kotoba/Resource])
+    (:implements [:finra-industry-sro-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :finra-industry-sro-rule-catalog/entityId)
+    (:required [:finra-industry-sro-rule-catalog/entityId :finra-industry-sro-rule-catalog/sourceRepoId :finra-industry-sro-rule-catalog/targetRepoId :finra-industry-sro-rule-catalog/isicCode :finra-industry-sro-rule-catalog/equivalenceScore :finra-industry-sro-rule-catalog/lastSyncDate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A cross-reference entry linking FINRA rules to equivalent rules in other national SRO catalogs within the cloud-itonami federation."))
+
+  (relation :finra-industry-sro-rule-catalog/ruleHasEnforcementAction
+    (:from :finra-industry-sro-rule-catalog/SroRuleCatalogEntry)
+    (:to :finra-industry-sro-rule-catalog/EnforcementActionRecord)
+    (:foreign-key :finra-industry-sro-rule-catalog/entityId))
+
+  (relation :finra-industry-sro-rule-catalog/memberFirmSubjectToRule
+    (:from :finra-industry-sro-rule-catalog/MemberFirmProfile)
+    (:to :finra-industry-sro-rule-catalog/SroRuleCatalogEntry)
+    (:foreign-key :finra-industry-sro-rule-catalog/entityId))
+
+  (relation :finra-industry-sro-rule-catalog/ruleChangeAffectsRule
+    (:from :finra-industry-sro-rule-catalog/RuleChangeNotice)
+    (:to :finra-industry-sro-rule-catalog/SroRuleCatalogEntry)
+    (:foreign-key :finra-industry-sro-rule-catalog/entityId))
+
+  (relation :finra-industry-sro-rule-catalog/obligationDerivedFromRule
+    (:from :finra-industry-sro-rule-catalog/ComplianceObligation)
+    (:to :finra-industry-sro-rule-catalog/SroRuleCatalogEntry)
+    (:foreign-key :finra-industry-sro-rule-catalog/entityId))
+
+  (relation :finra-industry-sro-rule-catalog/crossRefLinksToRule
+    (:from :finra-industry-sro-rule-catalog/FederationCrossRef)
+    (:to :finra-industry-sro-rule-catalog/SroRuleCatalogEntry)
+    (:foreign-key :finra-industry-sro-rule-catalog/entityId))
+
+  (action :finra-industry-sro-rule-catalog/register-sro-rule-entry
+    (:target :finra-industry-sro-rule-catalog/SroRuleCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new FINRA self-regulatory rule into the catalog with effective date and chapter metadata."))
+
+  (action :finra-industry-sro-rule-catalog/record-enforcement-action
+    (:target :finra-industry-sro-rule-catalog/EnforcementActionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a FINRA enforcement action including respondent details, sanctions, and violation findings."))
+
+  (action :finra-industry-sro-rule-catalog/update-member-firm-status
+    (:target :finra-industry-sro-rule-catalog/MemberFirmProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the good-standing status and open enforcement count for a registered member firm."))
+
+  (action :finra-industry-sro-rule-catalog/approve-rule-change-notice
+    (:target :finra-industry-sro-rule-catalog/RuleChangeNotice)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a rule change notice as SEC-approved and trigger downstream obligation review."))
+
+  (action :finra-industry-sro-rule-catalog/verify-compliance-obligation
+    (:target :finra-industry-sro-rule-catalog/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a compliance verification check against the obligation and update the compliance flag."))
+
+  (action :finra-industry-sro-rule-catalog/sync-federation-cross-ref
+    (:target :finra-industry-sro-rule-catalog/FederationCrossRef)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a synchronization check between FINRA and a peer SRO catalog and update the equivalence score."))
+
+)
