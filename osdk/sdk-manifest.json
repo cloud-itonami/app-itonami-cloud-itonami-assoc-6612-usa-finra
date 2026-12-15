@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-66-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiAssoc6612UsaFi",
+  "ontologySha256": "54f1fd1e9398f8002ad4d541a27a6f1d840069039d56afe600f85011ff6056b7",
+  "ontologyMetadataSha256": "4e9ba63fc5e1a27480d1aa869a28d612aaba3918cd33d99ad1416ea928a8c19a",
+  "sdkTreeSha256": "6c5c80df76de80c61df959421c65d9475410e16452ec9728e1efc44ba8571d3a",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a9f68960c2db1bb20933ec862e59bb8b59d205cc654278c2a98d58f853c97dea"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e1e07bcae96b241f41db06bd513bf56a13a12b4400dddce925ec127a137694a4"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "50b680f8f5e4df8686a754fdcf2ac379f5e473fa78c14952b538918fa6d0790d"
+    },
+    {
+      "path": "sdk/ontology/actions/approveRuleChangeNotice.ts",
+      "sha256": "3bbc0c8b9e96f042e9ba1d30cd623f0afa3274215f1819fff3f797cb42347bf0"
+    },
+    {
+      "path": "sdk/ontology/actions/recordEnforcementAction.ts",
+      "sha256": "a2da40abf245d31225f4c3497957684d89928c44c72bc649a20428aba4959842"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSroRuleEntry.ts",
+      "sha256": "01b2fce312f17c0e1f52ba69c2c0ee5bddf78eb81d6e4c5736ebb8fe2d08e663"
+    },
+    {
+      "path": "sdk/ontology/actions/syncFederationCrossRef.ts",
+      "sha256": "0ac4f54a934e1a174393b4d42053bc6c1ca829012271f01b05f5cde335dafe6a"
+    },
+    {
+      "path": "sdk/ontology/actions/updateMemberFirmStatus.ts",
+      "sha256": "1a2188968732242b04afc8ee37235901f86f33fa8690c6fa25ffe96296f5b8b8"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyComplianceObligation.ts",
+      "sha256": "dcd9222e057ea3b6b894f346d2c86a69d5dd2d19a1e31a0f328a7a1ba9bf7d67"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "aa75ddef014f4c3ca78a0298978afd8416816f2775289a6b22f049b9b3b65c71"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e6895c07210505a3b6d29767ca593dbdc8a6fb01bd006aec5cf3619de61893ad"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceObligation.ts",
+      "sha256": "fb82397595a24df78c10a2540d8e49e33eb48e0d9d0d83955a449ccca9eee36e"
+    },
+    {
+      "path": "sdk/ontology/objects/EnforcementActionRecord.ts",
+      "sha256": "d0fc1fad4e7c2f50cceaab236a6c65949cf88207d8219721e90d4fbca3cdf9f4"
+    },
+    {
+      "path": "sdk/ontology/objects/FederationCrossRef.ts",
+      "sha256": "88b20a4ed66560b6f8cd65eca31c339ff1b68e670152ce979725b86f67f7c753"
+    },
+    {
+      "path": "sdk/ontology/objects/MemberFirmProfile.ts",
+      "sha256": "6ca14a34999ae4c5679af0dd620d1e522b9b4225b07fd7f867eead5c239b10b4"
+    },
+    {
+      "path": "sdk/ontology/objects/RuleChangeNotice.ts",
+      "sha256": "1733ed8f274093d19dc8ca53fad44c2b1ebf44c35c84814985ada65f1c74e0b0"
+    },
+    {
+      "path": "sdk/ontology/objects/SroRuleCatalogEntry.ts",
+      "sha256": "2076deb122bf4af419076c3ff2243729b725f6c027aff575abb9ca58f69d6326"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
