@@ -1,23 +1,16 @@
-export {
-  approveRuleChangeNotice,
-  recordEnforcementAction,
-  registerSroRuleEntry,
-  syncFederationCrossRef,
-  updateMemberFirmStatus,
-  verifyComplianceObligation,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ComplianceObligation,
-  EnforcementActionRecord,
-  FederationCrossRef,
-  MemberFirmProfile,
-  RuleChangeNotice,
-  SroRuleCatalogEntry,
+  Assoc6612UsaFinraConceptNode,
+  Assoc6612UsaFinraCrosswalkEdge,
+  Assoc6612UsaFinraReceipt,
+  Assoc6612UsaFinraSchemeEntry,
+  RepositoryAnchor,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
