@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SroRuleCatalogEntry } from './SroRuleCatalogEntry.js';
+import type { Assoc6612UsaFinraSchemeEntry } from './Assoc6612UsaFinraSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EnforcementActionRecord {
+export namespace Assoc6612UsaFinraReceipt {
   export type PropertyKeys =
-    | 'actionDate'
-    | 'actionNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'respondentName'
-    | 'sanctionAmount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'violationCount';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly violatedRule: $SingleLinkAccessor<SroRuleCatalogEntry>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc6612UsaFinraSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actionDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ActionNumber'
-     */
-    readonly actionNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace EnforcementActionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,15 +70,39 @@ export namespace EnforcementActionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RespondentName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly respondentName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SanctionAmount'
+     *   display name: 'ReceiptId'
      */
-    readonly sanctionAmount: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace EnforcementActionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ViolationCount'
+     *   display name: 'VerifiedAt'
      */
-    readonly violationCount: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EnforcementActionRecord, EnforcementActionRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc6612UsaFinraReceipt, Assoc6612UsaFinraReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnforcementActionRecord.Props = keyof EnforcementActionRecord.Props,
-  > = $Osdk.Instance<EnforcementActionRecord, OPTIONS, K>;
+    K extends keyof Assoc6612UsaFinraReceipt.Props = keyof Assoc6612UsaFinraReceipt.Props,
+  > = $Osdk.Instance<Assoc6612UsaFinraReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnforcementActionRecord.Props = keyof EnforcementActionRecord.Props,
+    K extends keyof Assoc6612UsaFinraReceipt.Props = keyof Assoc6612UsaFinraReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EnforcementActionRecord extends $ObjectTypeDefinition {
+export interface Assoc6612UsaFinraReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EnforcementActionRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc6612UsaFinraReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EnforcementActionRecord.ObjectSet;
-    props: EnforcementActionRecord.Props;
-    linksType: EnforcementActionRecord.Links;
-    strictProps: EnforcementActionRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EnforcementActionRecord';
-    description: 'A FINRA enforcement action against a member firm or individual, including sanctions and findings.';
-    displayName: 'Enforcement Action Record';
+    objectSet: Assoc6612UsaFinraReceipt.ObjectSet;
+    props: Assoc6612UsaFinraReceipt.Props;
+    linksType: Assoc6612UsaFinraReceipt.Links;
+    strictProps: Assoc6612UsaFinraReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc6612UsaFinraReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-6612-USA-FINRA.';
+    displayName: 'ASSOC-6612-USA-FINRA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface EnforcementActionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      violatedRule: $ObjectMetadata.Link<SroRuleCatalogEntry, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc6612UsaFinraSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActionDate'
+       *   display name: 'CanonicalTargetId'
        */
-      actionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ActionNumber'
-       */
-      actionNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface EnforcementActionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,15 +205,39 @@ export interface EnforcementActionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RespondentName'
+       *   display name: 'OntologyVerificationState'
        */
-      respondentName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SanctionAmount'
+       *   display name: 'ReceiptId'
        */
-      sanctionAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface EnforcementActionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ViolationCount'
+       *   display name: 'VerifiedAt'
        */
-      violationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EnforcementActionRecord';
+    rid: 'ri.Assoc6612UsaFinraReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EnforcementActionRecord = {
+export const Assoc6612UsaFinraReceipt = {
   type: 'object',
-  apiName: 'EnforcementActionRecord',
+  apiName: 'Assoc6612UsaFinraReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EnforcementActionRecord',
+    rid: 'ri.Assoc6612UsaFinraReceipt',
   },
-} satisfies EnforcementActionRecord & { internalDoNotUseMetadata: { rid: string } } as EnforcementActionRecord;
+} satisfies Assoc6612UsaFinraReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc6612UsaFinraReceipt;
